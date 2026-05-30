@@ -1,0 +1,56 @@
+# ═══════════════════════════════════════════════════
+# netlify.toml — Teach Me To Play Books
+# Domain: www.teachmetoplaybooks.co
+# ═══════════════════════════════════════════════════
+
+[build]
+  publish = "."
+  command = ""
+
+# Force HTTPS on all pages
+[[redirects]]
+  from = "http://teachmetoplaybooks.co/*"
+  to   = "https://www.teachmetoplaybooks.co/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.teachmetoplaybooks.co/*"
+  to   = "https://www.teachmetoplaybooks.co/:splat"
+  status = 301
+  force = true
+
+# Redirect old sashaguillaume.com book links to new domain
+[[redirects]]
+  from = "/books"
+  to   = "https://www.teachmetoplaybooks.co/#shop"
+  status = 301
+
+# Custom 404 page
+[[redirects]]
+  from = "/*"
+  to   = "/index.html"
+  status = 200
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Cache static assets
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Netlify Forms — newsletter captures automatically
+# View submissions at: app.netlify.com → Your Site → Forms

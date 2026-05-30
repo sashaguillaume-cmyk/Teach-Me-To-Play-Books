@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<!--
+╔══════════════════════════════════════════════════════════════════╗
+║         TEACH ME TO PLAY BOOKS — PRODUCTION WEBSITE             ║
+║         Domain: www.teachmetoplaybooks.co                        ║
+║         Hosted on: Netlify (free tier)                           ║
+║                                                                  ║
+║  ── HOSTING & DOMAIN SETUP GUIDE ────────────────────────────── ║
+║                                                                  ║
+║  STEP 1 — DEPLOY TO NETLIFY                                      ║
+║    1. Go to https://netlify.com and create a free account        ║
+║    2. Click "Add new site" → "Deploy manually"                   ║
+║    3. Drag this entire folder (teachmetoplaybooks_co/) into       ║
+║       the Netlify drop zone                                       ║
+║    4. Your site goes live at a random *.netlify.app URL          ║
+║                                                                  ║
+║  STEP 2 — CONNECT YOUR GODADDY DOMAIN                            ║
+║    IN NETLIFY:                                                    ║
+║    1. Go to Site Settings → Domain Management                    ║
+║    2. Click "Add custom domain"                                   ║
+║    3. Type: teachmetoplaybooks.co → Verify                       ║
+║    4. Netlify shows you two DNS values to add                    ║
+║                                                                  ║
+║    IN GODADDY:                                                    ║
+║    1. Log in → My Products → teachmetoplaybooks.co → DNS         ║
+║    2. Delete any existing A records for "@"                       ║
+║    3. Add new A record:  Host: @   Points to: 75.2.60.5          ║
+║    4. Add CNAME record:  Host: www  Points to: [your-site].netlify.app ║
+║    5. Save. DNS propagates in 15 min – 48 hrs                    ║
+║                                                                  ║
+║  STEP 3 — ENABLE FREE SSL                                         ║
+║    In Netlify → Domain Management → HTTPS → Verify DNS config   ║
+║    → Enable Let's Encrypt certificate (free, auto-renews)        ║
+║                                                                  ║
+║  STEP 4 — E-COMMERCE (SNIPCART)                                  ║
+║    1. Sign up at https://snipcart.com (free under $500/mo)       ║
+║    2. Get your PUBLIC API KEY from dashboard                      ║
+║    3. Replace YOUR_SNIPCART_PUBLIC_KEY below with your key       ║
+║    4. Connect Printful: Snipcart → Integrations → Printful       ║
+║                                                                  ║
+║  STEP 5 — FORMS (EMAIL CAPTURE)                                  ║
+║    Netlify auto-handles forms! Just add netlify to the form tag  ║
+║    View submissions in Netlify → Forms dashboard                 ║
+║    For Mailchimp: add hidden field and connect via Zapier        ║
+║                                                                  ║
+║  CUSTOMIZATION GUIDE ────────────────────────────────────────── ║
+║    • Logo/Brand colors: Edit :root variables in <style>          ║
+║    • Book cover image: Replace .book-cover-inner with <img>      ║
+║    • Prices: Search "data-item-price" to update all prices       ║
+║    • Amazon link: Search "amazon.com/dp/" and update ASIN        ║
+║    • Social links: Search "@teachmetoplaybooks" to update URLs   ║
+║    • Author photo: Replace .author-photo with <img src="...">    ║
+╚══════════════════════════════════════════════════════════════════╝
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teach Me To Play Books | Children's Sports Book Series</title>
+<meta name="description" content="Award-winning children's sports book series by Sasha Guillaume. Teach kids baseball, basketball, soccer and more through family-centered storytelling. Shop books and merch.">
+<meta name="keywords" content="children's sports books, teach me to play baseball, kids sports books, Sasha Guillaume, educational children's books">
+<meta property="og:title" content="Teach Me To Play Books">
+<meta property="og:description" content="Where every family learns to play. Books, merch & animated shorts for kids ages 2–9.">
+<meta property="og:url" content="https://www.teachmetoplaybooks.co">
+<link rel="canonical" href="https://www.teachmetoplaybooks.co">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800;900&display=swap" rel="stylesheet">
+
+<!-- Snipcart E-Commerce (Step 4: replace key below) -->
+<link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.css" />
+
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS — edit here to retheme site
+   ═══════════════════════════════════════════ */
+:root {
+  --navy:        #1B3A6B;
+  --navy-dark:   #0F2347;
+  --navy-mid:    #254d8f;
+  --gold:        #E8A820;
+  --gold-light:  #F5C842;
+  --gold-dark:   #C48B10;
+  --rust:        #C85C38;
+  --rust-light:  #E07050;
+  --rust-dark:   #A0402A;
+  --green:       #2D7D4A;
+  --sky:         #5BA8D4;
+  --cream:       #FDF6E8;
+  --cream-dark:  #F5ECD4;
+  --dark:        #0F1923;
+  --text:        #1C2B3A;
+  --text-muted:  #5C6E7E;
+  --white:       #FFFFFF;
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   28px;
+  --radius-xl:   50px;
+  --shadow-sm:   0 2px 12px rgba(0,0,0,0.08);
+  --shadow-md:   0 8px 32px rgba(0,0,0,0.12);
+  --shadow-lg:   0 20px 60px rgba(0,0,0,0.18);
+  --shadow-gold: 0 8px 30px rgba(232,168,32,0.35);
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; }
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL ANIMATION
+   ═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--navy-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  height: 70px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  transition: background 0.3s;
+}
+nav.scrolled { background: rgba(15,35,71,0.97); backdrop-filter: blur(12px); }
+
+.nav-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.4rem;
+  color: var(--gold);
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.nav-logo .dot { color: var(--rust-light); }
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 0.1rem;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--dark) !important;
+  border-radius: var(--radius-xl) !important;
+  font-weight: 900 !important;
+  padding: 0.45rem 1.2rem !important;
+  transition: all 0.2s !important;
+  margin-left: 0.5rem;
+}
+.nav-cta:hover { background: var(--gold-light) !important; transform: scale(1.04) !important; }
+
+.nav-cart {
+  background: var(--rust) !important;
+  color: #fff !important;
+  border-radius: var(--radius-xl) !important;
+  font-weight: 900 !important;
+  padding: 0.45rem 1.1rem !important;
+  cursor: pointer;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  transition: all 0.2s;
+  margin-left: 0.4rem;
+}
+.nav-cart:hover { background: var(--rust-light) !important; transform: scale(1.04); }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: 0.3s; }
+
+/* ═══════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(150deg, var(--rust) 0%, var(--rust-dark) 30%, var(--navy-dark) 70%, #070D1A 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 110px 5% 60px;
+  position: relative;
+  overflow: hidden;
+  gap: 3rem;
+}
+
+/* Decorative circles */
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.04);
+  top: -200px; right: -150px;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  border: 2px solid rgba(232,168,32,0.08);
+  top: -100px; right: -50px;
+  pointer-events: none;
+}
+
+.float-ball {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff 0%, #f0e8d8 60%, #e0d0b8 100%);
+  box-shadow: inset -4px -4px 10px rgba(0,0,0,0.2);
+  opacity: 0.1;
+  animation: floatAnim 7s ease-in-out infinite;
+}
+.float-ball:nth-child(1) { width: 90px; height: 90px; left: 4%; top: 18%; animation-delay: 0s; }
+.float-ball:nth-child(2) { width: 55px; height: 55px; left: 18%; bottom: 22%; animation-delay: 2.5s; }
+.float-ball:nth-child(3) { width: 130px; height: 130px; right: 4%; bottom: 12%; animation-delay: 1.2s; }
+.float-ball:nth-child(4) { width: 40px; height: 40px; right: 20%; top: 15%; animation-delay: 3.5s; }
+
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-18px) rotate(8deg); }
+  66% { transform: translateY(-8px) rotate(-5deg); }
+}
+
+.hero-text { position: relative; z-index: 2; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--gold);
+  color: var(--dark);
+  font-weight: 900;
+  font-size: 0.72rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-xl);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: slideLeft 0.6s ease both;
+}
+
+.hero-headline {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(3.2rem, 6.5vw, 5.8rem);
+  color: #fff;
+  line-height: 0.95;
+  margin-bottom: 0.5rem;
+  animation: slideLeft 0.7s ease 0.1s both;
+}
+.hero-headline .accent { color: var(--gold); display: block; }
+.hero-headline .accent2 { color: rgba(255,255,255,0.6); font-size: 0.55em; display: block; font-family: 'Nunito', sans-serif; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; margin-top: 0.3rem; }
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.75;
+  max-width: 460px;
+  margin-bottom: 2.2rem;
+  font-weight: 600;
+  animation: slideLeft 0.7s ease 0.25s both;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: slideLeft 0.7s ease 0.35s both;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--dark);
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius-xl);
+  font-weight: 900;
+  font-size: 0.95rem;
+  transition: all 0.25s;
+  box-shadow: var(--shadow-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(232,168,32,0.5); background: var(--gold-light); }
+
+.btn-secondary {
+  background: transparent;
+  color: #fff;
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius-xl);
+  font-weight: 900;
+  font-size: 0.95rem;
+  transition: all 0.25s;
+  border: 2px solid rgba(255,255,255,0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: #fff; transform: translateY(-3px); }
+
+/* Hero stats */
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  animation: slideLeft 0.7s ease 0.45s both;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--gold); line-height: 1; }
+.hero-stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.6); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-top: 0.2rem; }
+
+/* Book visual */
+.hero-visual {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: slideRight 0.8s ease 0.2s both;
+}
+
+.book-stage {
+  position: relative;
+  width: 300px;
+}
+
+.book-mockup {
+  width: 100%;
+  filter: drop-shadow(0 30px 70px rgba(0,0,0,0.6));
+  transform: perspective(900px) rotateY(-10deg) rotateX(3deg);
+  transition: transform 0.5s ease;
+  cursor: pointer;
+}
+.book-mockup:hover { transform: perspective(900px) rotateY(0deg) rotateX(0deg) scale(1.03); }
+
+.book-cover {
+  background: linear-gradient(145deg, var(--rust) 0%, #8B2515 100%);
+  border-radius: 5px 18px 18px 5px;
+  aspect-ratio: 0.7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.8rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.book-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.02) 20px, rgba(255,255,255,0.02) 21px);
+}
+.book-spine {
+  position: absolute;
+  left: -20px; top: 4px; bottom: 4px;
+  width: 20px;
+  background: linear-gradient(to right, #5a1005, #8B2515);
+  border-radius: 4px 0 0 4px;
+  box-shadow: -3px 0 10px rgba(0,0,0,0.4);
+}
+
+.book-label { font-family: 'Fredoka One', cursive; color: rgba(255,255,255,0.9); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; text-align: center; }
+.book-title-large { font-family: 'Baloo 2', cursive; color: #fff; font-size: 1.4rem; font-weight: 900; text-align: center; text-shadow: 2px 3px 8px rgba(0,0,0,0.5); line-height: 1.1; }
+.book-sport-large { font-family: 'Fredoka One', cursive; color: var(--gold); font-size: 2.6rem; text-align: center; text-shadow: 3px 4px 10px rgba(0,0,0,0.6); }
+.book-ball {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fff 0%, #f5ede0 50%, #dfc8a8 100%);
+  box-shadow: inset -8px -8px 20px rgba(0,0,0,0.25), 0 8px 24px rgba(0,0,0,0.4);
+  position: relative;
+  margin: 0.5rem auto;
+}
+.book-ball::before, .book-ball::after {
+  content: '';
+  position: absolute;
+  border: 3px solid var(--rust);
+  border-radius: 50%;
+}
+.book-ball::before { top: 18%; left: -6%; width: 42%; height: 84%; transform: rotate(18deg); }
+.book-ball::after { top: 18%; right: -6%; width: 42%; height: 84%; transform: rotate(-18deg); }
+.book-author { font-size: 0.62rem; color: rgba(255,255,255,0.7); text-align: center; font-weight: 700; }
+
+/* Floating labels */
+.hero-float-label {
+  position: absolute;
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.9rem;
+  font-weight: 800;
+  font-size: 0.75rem;
+  box-shadow: var(--shadow-md);
+  animation: floatAnim 5s ease-in-out infinite;
+}
+.hero-float-label:nth-of-type(1) { top: -15px; right: -30px; animation-delay: 0s; }
+.hero-float-label:nth-of-type(2) { bottom: 30px; left: -40px; animation-delay: 1.5s; background: var(--green); }
+.hero-float-label:nth-of-type(3) { top: 35%; right: -50px; animation-delay: 3s; background: var(--gold); color: var(--dark); }
+
+/* ═══════════════════════════════════════════
+   TRUST BAR
+   ═══════════════════════════════════════════ */
+.trust-bar {
+  background: var(--gold);
+  padding: 0.9rem 5%;
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 900;
+  font-size: 0.8rem;
+  color: var(--navy-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION DEFAULTS
+   ═══════════════════════════════════════════ */
+section { padding: 6rem 5%; }
+
+.section-label {
+  display: inline-block;
+  background: var(--rust);
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.7rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-xl);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.section-label.navy { background: var(--navy); }
+.section-label.gold { background: var(--gold); color: var(--dark); }
+.section-label.green { background: var(--green); }
+
+.section-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.05;
+  color: var(--dark);
+  margin-bottom: 1.2rem;
+}
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  max-width: 580px;
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT SECTION
+   ═══════════════════════════════════════════ */
+.about-section {
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-card-stack {
+  position: relative;
+  height: 380px;
+}
+.about-card {
+  position: absolute;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Fredoka One', cursive;
+}
+.about-card-main {
+  width: 260px; height: 260px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 1.4rem;
+  text-align: center;
+  line-height: 1.2;
+  top: 30px; left: 20px;
+  box-shadow: var(--shadow-lg);
+}
+.about-card-accent {
+  width: 150px; height: 150px;
+  background: var(--gold);
+  bottom: 10px; left: 140px;
+  box-shadow: var(--shadow-md);
+}
+.about-card-accent .stat-num { font-size: 2.8rem; color: var(--dark); }
+.about-card-accent .stat-lbl { font-size: 0.75rem; color: var(--dark); font-weight: 900; font-family: 'Nunito', sans-serif; text-transform: uppercase; }
+.about-card-third {
+  width: 120px; height: 120px;
+  background: var(--rust);
+  top: 0px; right: 0px;
+  box-shadow: var(--shadow-md);
+}
+.about-card-third .stat-num { font-size: 2rem; color: #fff; }
+.about-card-third .stat-lbl { font-size: 0.65rem; color: rgba(255,255,255,0.8); font-weight: 900; font-family: 'Nunito', sans-serif; }
+
+.char-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0; }
+.char-chip {
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius-xl);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.about-features { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.about-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--white);
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.about-feat-icon { font-size: 1.5rem; flex-shrink: 0; }
+.about-feat-title { font-weight: 900; color: var(--dark); margin-bottom: 0.2rem; }
+.about-feat-desc { font-size: 0.87rem; color: var(--text-muted); font-weight: 600; }
+
+/* ═══════════════════════════════════════════
+   BOOK DETAIL SECTION
+   ═══════════════════════════════════════════ */
+.book-section {
+  background: var(--navy-dark);
+  position: relative;
+  overflow: hidden;
+}
+.book-section::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,168,32,0.06) 0%, transparent 70%);
+  right: -100px; top: -100px;
+}
+.book-section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.book-3d-wrap {
+  display: flex;
+  justify-content: center;
+}
+.book-3d {
+  width: 260px;
+  filter: drop-shadow(0 30px 60px rgba(0,0,0,0.7));
+  transform: perspective(900px) rotateY(-12deg);
+  transition: transform 0.5s ease;
+}
+.book-3d:hover { transform: perspective(900px) rotateY(0deg) scale(1.02); }
+
+.book-detail-text .section-title { color: #fff; }
+.book-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+.meta-tag {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.9);
+  border-radius: var(--radius-xl);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.isbn-block {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  margin: 1.2rem 0;
+}
+.isbn-row { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.isbn-row:last-child { border-bottom: none; }
+.isbn-key { font-size: 0.75rem; color: rgba(255,255,255,0.5); font-weight: 700; text-transform: uppercase; }
+.isbn-val { font-size: 0.8rem; color: rgba(255,255,255,0.9); font-weight: 800; font-family: 'Courier New', monospace; }
+
+.buy-options { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+.buy-btn {
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-xl);
+  font-weight: 900;
+  font-size: 0.88rem;
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.buy-primary { background: var(--gold); color: var(--dark); box-shadow: var(--shadow-gold); }
+.buy-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+.buy-secondary { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.3); }
+.buy-secondary:hover { background: rgba(255,255,255,0.08); border-color: #fff; }
+
+/* ═══════════════════════════════════════════
+   SHOP / E-COMMERCE SECTION
+   ═══════════════════════════════════════════ */
+.shop-section { background: var(--white); }
+.shop-header { text-align: center; margin-bottom: 3rem; }
+.shop-header .section-desc { margin: 0 auto; text-align: center; }
+
+.shop-filters {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.filter-btn {
+  background: var(--cream);
+  color: var(--text-muted);
+  border: 2px solid var(--cream-dark);
+  border-radius: var(--radius-xl);
+  padding: 0.5rem 1.2rem;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--cream-dark);
+  transition: all 0.3s ease;
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold);
+}
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: var(--rust);
+  color: #fff;
+  border-radius: var(--radius-xl);
+  padding: 0.2rem 0.6rem;
+  font-size: 0.67rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.product-badge.new { background: var(--green); }
+.product-badge.sale { background: var(--gold); color: var(--dark); }
+
+.product-image {
+  aspect-ratio: 1;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.product-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.05));
+}
+
+.product-info { padding: 1.2rem; }
+.product-category { font-size: 0.7rem; color: var(--text-muted); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.3rem; }
+.product-name { font-family: 'Baloo 2', cursive; font-size: 1.05rem; font-weight: 800; color: var(--dark); margin-bottom: 0.3rem; line-height: 1.2; }
+.product-desc { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem; font-weight: 600; line-height: 1.5; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.product-price { font-family: 'Fredoka One', cursive; font-size: 1.4rem; color: var(--navy); }
+.product-price .old { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; font-family: 'Nunito', sans-serif; margin-right: 0.2rem; }
+
+/* Snipcart buy button */
+.snipcart-add-item {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-xl);
+  padding: 0.55rem 1.1rem;
+  font-weight: 900;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.snipcart-add-item:hover { background: var(--gold); color: var(--dark); transform: scale(1.04); }
+
+/* ═══════════════════════════════════════════
+   SERIES SECTION
+   ═══════════════════════════════════════════ */
+.series-section { background: var(--cream); }
+.series-header { text-align: center; margin-bottom: 3rem; }
+.series-header .section-desc { margin: 0 auto; text-align: center; }
+
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.2rem;
+}
+.series-card {
+  border-radius: var(--radius-lg);
+  padding: 1.8rem 1rem;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.series-card:hover { transform: translateY(-6px); }
+.series-card.available { background: var(--navy); box-shadow: var(--shadow-md); }
+.series-card.coming { background: var(--white); border: 2px dashed var(--cream-dark); }
+
+.series-badge {
+  position: absolute;
+  top: -10px; left: 50%;
+  transform: translateX(-50%);
+  padding: 0.15rem 0.7rem;
+  border-radius: var(--radius-xl);
+  font-size: 0.65rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.badge-now { background: var(--gold); color: var(--dark); }
+.badge-coming { background: var(--text-muted); color: #fff; }
+.badge-soon { background: var(--rust); color: #fff; }
+
+.series-sport { font-size: 3.5rem; display: block; margin: 0.5rem 0; }
+.series-label { font-size: 0.65rem; color: rgba(255,255,255,0.6); font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px; }
+.series-card.coming .series-label { color: var(--text-muted); }
+.series-name { font-family: 'Fredoka One', cursive; font-size: 1.15rem; color: #fff; margin-top: 0.3rem; }
+.series-card.coming .series-name { color: var(--text-muted); }
+
+/* ═══════════════════════════════════════════
+   ANIMATED VIDEOS SECTION
+   ═══════════════════════════════════════════ */
+.videos-section { background: var(--dark); }
+.videos-header { text-align: center; margin-bottom: 3rem; }
+.videos-header .section-title { color: #fff; }
+.videos-header .section-desc { color: rgba(255,255,255,0.65); margin: 0 auto; text-align: center; }
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.video-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.video-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); border-color: rgba(232,168,32,0.3); }
+.video-thumb {
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--rust-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.video-play {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  padding-left: 4px;
+  transition: transform 0.2s;
+}
+.video-card:hover .video-play { transform: scale(1.12); }
+.video-duration {
+  position: absolute;
+  bottom: 8px; right: 10px;
+  background: rgba(0,0,0,0.75);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+.video-ep {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-xl);
+}
+.video-info { padding: 1.2rem; }
+.video-title { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 0.3rem; }
+.video-desc { font-size: 0.82rem; color: rgba(255,255,255,0.55); font-weight: 600; line-height: 1.5; }
+
+.coming-soon-video {
+  background: rgba(255,255,255,0.03);
+  border: 2px dashed rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  gap: 0.5rem;
+  aspect-ratio: 16/9;
+  min-height: 220px;
+}
+.coming-soon-video .icon { font-size: 2.5rem; opacity: 0.4; }
+.coming-soon-video .label { color: rgba(255,255,255,0.4); font-weight: 800; font-size: 0.85rem; text-transform: uppercase; }
+
+/* ═══════════════════════════════════════════
+   SOCIAL SECTION
+   ═══════════════════════════════════════════ */
+.social-section { background: var(--navy); }
+.social-header { text-align: center; margin-bottom: 3rem; }
+.social-header .section-title { color: #fff; }
+.social-header .section-desc { color: rgba(255,255,255,0.6); margin: 0 auto; text-align: center; }
+
+.platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.2rem;
+}
+.platform-card {
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.platform-card:hover { transform: translateY(-8px) scale(1.02); }
+.plt-tiktok { background: #000; border: 1px solid #222; }
+.plt-ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
+.plt-yt { background: linear-gradient(135deg, #FF0000, #CC0000); }
+.plt-fb { background: linear-gradient(135deg, #1877F2, #0D5CBF); }
+.plt-li { background: linear-gradient(135deg, #0A66C2, #004182); }
+.platform-icon { font-size: 2.4rem; display: block; margin-bottom: 0.7rem; }
+.platform-name { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: #fff; }
+.platform-handle { color: rgba(255,255,255,0.65); font-size: 0.78rem; font-weight: 700; margin: 0.2rem 0; }
+.platform-cta { display: inline-block; margin-top: 0.8rem; color: rgba(255,255,255,0.8); font-size: 0.75rem; font-weight: 700; border: 1px solid rgba(255,255,255,0.25); border-radius: var(--radius-xl); padding: 0.25rem 0.7rem; }
+
+/* ═══════════════════════════════════════════
+   NEWSLETTER SECTION
+   ═══════════════════════════════════════════ */
+.newsletter-section {
+  background: linear-gradient(135deg, var(--rust-dark) 0%, var(--rust) 50%, var(--gold-dark) 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.newsletter-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='28' fill='none' stroke='white' stroke-width='0.5' opacity='0.05'/%3E%3C/svg%3E") center center;
+}
+.newsletter-inner { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
+.newsletter-section .section-title { color: #fff; }
+.newsletter-perks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+}
+.newsletter-perk {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border-radius: var(--radius-xl);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+/* Netlify form — submissions auto-captured */
+.email-form {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 480px;
+  margin: 1.5rem auto 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.email-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.85rem 1.2rem;
+  border-radius: var(--radius-xl);
+  border: 2px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.email-input::placeholder { color: rgba(255,255,255,0.6); }
+.email-input:focus { border-color: #fff; background: rgba(255,255,255,0.2); }
+.email-submit {
+  background: #fff;
+  color: var(--rust-dark);
+  border: none;
+  border-radius: var(--radius-xl);
+  padding: 0.85rem 1.8rem;
+  font-weight: 900;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.email-submit:hover { background: var(--gold); transform: translateY(-2px); }
+.newsletter-note { color: rgba(255,255,255,0.55); font-size: 0.78rem; font-weight: 700; margin-top: 0.8rem; }
+
+/* ═══════════════════════════════════════════
+   AUTHOR SECTION
+   ═══════════════════════════════════════════ */
+.author-section {
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 5rem;
+  align-items: center;
+}
+.author-portrait-wrap { position: relative; }
+.author-portrait {
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7rem;
+  margin: 0 auto;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  /* CUSTOMIZATION: Replace with <img src="your-photo.jpg"> */
+}
+.author-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--gold);
+  border-radius: 50%;
+}
+.author-badge {
+  position: absolute;
+  bottom: 20px;
+  right: -10px;
+  background: var(--gold);
+  color: var(--dark);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 1rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.author-badge-title { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+.author-badge-val { font-family: 'Fredoka One', cursive; font-size: 1.3rem; line-height: 1; }
+
+.author-creds { margin: 1.5rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.author-cred {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.cred-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+footer {
+  background: var(--dark);
+  padding: 4rem 5% 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-tagline { color: rgba(255,255,255,0.45); font-size: 0.87rem; font-weight: 600; line-height: 1.7; margin-top: 0.8rem; max-width: 280px; }
+.footer-socials { display: flex; gap: 0.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.footer-social { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.07); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1); }
+.footer-social:hover { background: var(--gold); border-color: var(--gold); }
+.footer-col-title { font-family: 'Fredoka One', cursive; font-size: 1rem; color: var(--gold); margin-bottom: 1rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-links a { color: rgba(255,255,255,0.5); font-size: 0.87rem; font-weight: 700; transition: color 0.2s; }
+.footer-links a:hover { color: #fff; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 2rem;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.3);
+  font-weight: 700;
+}
+.footer-bottom a { color: rgba(255,255,255,0.4); transition: color 0.2s; }
+.footer-bottom a:hover { color: #fff; }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+
+/* ═══════════════════════════════════════════
+   MOBILE RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: 90px; text-align: center; }
+  .hero-desc { max-width: 100%; }
+  .hero-buttons { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-visual { order: -1; }
+  .book-stage { width: 220px; }
+  .hero-float-label { display: none; }
+
+  .about-section, .book-section-grid, .author-section { grid-template-columns: 1fr; gap: 3rem; }
+  .about-card-stack { height: 280px; }
+  .about-card-main { width: 200px; height: 200px; }
+  .author-portrait-wrap { display: flex; justify-content: center; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: var(--navy-dark);
+    padding: 1.5rem;
+    gap: 0.3rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .hamburger { display: flex; }
+}
+@media (max-width: 600px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .shop-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .trust-bar { gap: 1rem; }
+}
+
+/* ═══════════════════════════════════════════
+   REAL IMAGES — book cover, author, characters
+   ═══════════════════════════════════════════ */
+.book-cover-photo {
+  width: 100%;
+  aspect-ratio: 0.7;
+  object-fit: cover;
+  object-position: right center;
+  border-radius: 5px 18px 18px 5px;
+  display: block;
+}
+.author-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.about-family-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  object-position: right center;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.char-images {
+  margin: 1rem 0 0.5rem;
+}
+.char-group-wide {
+  width: 100%;
+  border-radius: var(--radius-md);
+  background: #fff;
+  padding: 6px;
+  box-shadow: var(--shadow-sm);
+}
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* Animations */
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Teach Me To Play <span class="dot">·</span> Books</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#book">The Book</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#series">Series</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#social">Follow Us</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+    <li>
+      <!-- Snipcart cart button — auto-shows item count -->
+      <button class="nav-cart snipcart-checkout">🛒 Cart</button>
+    </li>
+    <li><a href="#shop" class="nav-cta">⚾ Buy Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="home">
+  <div class="float-ball"></div>
+  <div class="float-ball"></div>
+  <div class="float-ball"></div>
+  <div class="float-ball"></div>
+
+  <div class="hero-text">
+    <span class="hero-badge">📚 Children's Sports Book Series</span>
+    <h1 class="hero-headline">
+      Teach Me
+      <span class="accent">To Play</span>
+      <span class="accent2">One Sport at a Time</span>
+    </h1>
+    <p class="hero-desc">
+      Meet Ayden and Ethan — two brothers always ready to learn something new.
+      Through stories, animation, and heart, we make sports fun for the whole family.
+      Starting with baseball.
+    </p>
+    <div class="hero-buttons">
+      <a href="#shop" class="btn-primary">⚾ Shop Now</a>
+      <a href="#videos" class="btn-secondary">▶ Watch Animated Shorts</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">2–9</div>
+        <div class="hero-stat-label">Ages</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5+</div>
+        <div class="hero-stat-label">Sports</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">2020</div>
+        <div class="hero-stat-label">Est.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="book-stage">
+      <div class="hero-float-label">📅 Published 2020</div>
+      <div class="hero-float-label">🏛 Library of Congress</div>
+      <div class="hero-float-label">⭐ Ages 2–6</div>
+      <div class="book-mockup" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">
+        <div class="book-spine"></div>
+        <img src="images/baseball-cover.jpg" alt="Teach Me To Play: Baseball book cover" class="book-cover-photo" onerror="this.style.display='none';document.getElementById('hero-cover-css').style.display='flex'">
+        <div class="book-cover" id="hero-cover-css" style="display:none">
+          <div class="book-label">Teach Me To Play</div>
+          <div class="book-ball"></div>
+          <div class="book-sport-large">BASEBALL</div>
+          <div class="book-author">Written by Sasha Guillaume<br>Illustrated by Olivia Hutchison</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TRUST BAR ═══════════ -->
+<div class="trust-bar">
+  <div class="trust-item">⭐ Ages 2–9</div>
+  <div class="trust-item">🏆 Coach & Dad Approved</div>
+  <div class="trust-item">📦 Hardcover + Paperback</div>
+  <div class="trust-item">📱 eBook Available</div>
+  <div class="trust-item">🚀 Animated Shorts Coming</div>
+  <div class="trust-item">🌐 teachmetoplaybooks.co</div>
+</div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section class="about-section" id="about">
+  <div class="reveal">
+    <img src="images/family-group.jpg" alt="Ayden, Ethan, Mom, and Dad — the Teach Me To Play family" class="about-family-img">
+  </div>
+
+  <div class="reveal">
+    <span class="section-label">Our Story</span>
+    <h2 class="section-title">Where Every Family<br>Learns to Play</h2>
+    <p class="section-desc">
+      Author Sasha Guillaume started writing the books he wanted to read to his own boys.
+      The result? A series where every page feels like a Saturday at the park —
+      dad teaching, mom cheering, and brothers pushing each other to be great.
+    </p>
+    <div class="char-chips">
+      <span class="char-chip">🧒 Ayden — the big brother</span>
+      <span class="char-chip">👶 Ethan — the little bro</span>
+      <span class="char-chip">👨 Dad — the coach</span>
+      <span class="char-chip">👩 Mom — the MVP</span>
+    </div>
+    <div class="char-images">
+      <img src="images/characters-group.jpg" alt="Meet the characters — Mom, Ayden, and Ethan" class="char-group-wide">
+    </div>
+    <div class="about-features">
+      <div class="about-feature">
+        <span class="about-feat-icon">📖</span>
+        <div>
+          <div class="about-feat-title">Story-First Learning</div>
+          <div class="about-feat-desc">Sports fundamentals taught through relatable family storytelling, not drills.</div>
+        </div>
+      </div>
+      <div class="about-feature">
+        <span class="about-feat-icon">🎨</span>
+        <div>
+          <div class="about-feat-title">Beautiful Illustrations</div>
+          <div class="about-feat-desc">Illustrated by Olivia Hutchison — warm, expressive, and character-driven.</div>
+        </div>
+      </div>
+      <div class="about-feature">
+        <span class="about-feat-icon">🏆</span>
+        <div>
+          <div class="about-feat-title">Coach & Dad Approved</div>
+          <div class="about-feat-desc">A tool coaches and parents use to introduce fundamentals before practice.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BOOK DETAIL ═══════════ -->
+<section class="book-section" id="book">
+  <div class="book-section-grid">
+    <div class="book-3d-wrap reveal">
+      <div class="book-3d">
+        <img src="images/baseball-cover.jpg" alt="Teach Me To Play: Baseball" class="book-cover-photo" onerror="this.style.display='none';document.getElementById('detail-cover-css').style.display='flex'">
+        <div class="book-cover" id="detail-cover-css" style="display:none;border-radius:5px 18px 18px 5px;">
+          <div style="font-family:'Fredoka One',cursive;color:rgba(255,255,255,0.9);font-size:0.7rem;text-transform:uppercase;letter-spacing:2px;">Teach Me To Play</div>
+          <div class="book-ball"></div>
+          <div class="book-sport-large">BASEBALL</div>
+          <div style="font-size:0.6rem;color:rgba(255,255,255,0.65);text-align:center;font-weight:700;">Sasha Guillaume · Olivia Hutchison</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-detail-text reveal">
+      <span class="section-label">The Book</span>
+      <h2 class="section-title">Teach Me To Play:<br>Baseball</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,0.7);">
+        Dad brings home a bat and glove to surprise his son. Ayden can't wait to get to the park,
+        where dad teaches him to throw, catch, and hit. A perfect first-time read for young athletes
+        and the parents who cheer them on.
+      </p>
+
+      <div class="book-meta">
+        <span class="meta-tag">📚 34 Pages</span>
+        <span class="meta-tag">🎂 Ages 2–6</span>
+        <span class="meta-tag">📐 8.5" × 11"</span>
+        <span class="meta-tag">📅 Oct 2020</span>
+        <span class="meta-tag">🏛 Library of Congress</span>
+      </div>
+
+      <div class="isbn-block">
+        <div class="isbn-row"><span class="isbn-key">Hardcover ISBN</span><span class="isbn-val">978-1-7357095-0-5</span></div>
+        <div class="isbn-row"><span class="isbn-key">eBook ISBN</span><span class="isbn-val">978-1-7357095-1-2</span></div>
+        <div class="isbn-row"><span class="isbn-key">LCCN</span><span class="isbn-val">2020916833</span></div>
+        <div class="isbn-row"><span class="isbn-key">Publisher</span><span class="isbn-val">SG Macro, LLC</span></div>
+      </div>
+
+      <div class="buy-options">
+        <!-- CUSTOMIZATION: Replace amazon.com/dp/ASIN with your actual Amazon product URL -->
+        <a href="https://www.amazon.com/Teach-Me-Play-Sasha-Guillaume-ebook/dp/B09R2B7ZQD/" target="_blank" class="buy-btn buy-primary">🛒 Buy on Amazon</a>
+        <a href="#shop" class="buy-btn buy-secondary">🏪 Our Store</a>
+        <a href="https://www.sashaguillaume.com/books" target="_blank" class="buy-btn buy-secondary">🌐 Author Site</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SHOP / E-COMMERCE ═══════════ -->
+<!--
+  SNIPCART SETUP NOTE:
+  1. Replace YOUR_SNIPCART_PUBLIC_KEY in the script tag at bottom of page
+  2. Each product button uses data-item-* attributes to define the product
+  3. data-item-url should point to the live page URL (e.g., https://teachmetoplaybooks.co/index.html)
+  4. Connect Printful in Snipcart dashboard for automatic merchandise fulfillment
+  5. To test locally, products won't add to cart — must be on live Netlify URL
+-->
+<section class="shop-section" id="shop">
+  <div class="shop-header reveal">
+    <span class="section-label gold">Official Store</span>
+    <h2 class="section-title">Shop Books & Merch</h2>
+    <p class="section-desc">Books, character merchandise, and educational products — all in one place. Free shipping on orders over $50.</p>
+  </div>
+
+  <div class="shop-filters reveal">
+    <button class="filter-btn active" onclick="filterShop('all',this)">All Products</button>
+    <button class="filter-btn" onclick="filterShop('books',this)">📚 Books</button>
+    <button class="filter-btn" onclick="filterShop('merch',this)">👕 Merch</button>
+    <button class="filter-btn" onclick="filterShop('digital',this)">📥 Digital</button>
+    <button class="filter-btn" onclick="filterShop('bundles',this)">🎁 Bundles</button>
+  </div>
+
+  <div class="shop-grid reveal" id="shopGrid">
+
+    <!-- PRODUCT 1: Hardcover Book -->
+    <div class="product-card" data-cat="books">
+      <span class="product-badge">Best Seller</span>
+      <div class="product-image"><img src="images/baseball-cover.jpg" alt="Teach Me To Play: Baseball Hardcover" onerror="this.outerHTML='⚾'"></div>
+      <div class="product-info">
+        <div class="product-category">Books</div>
+        <div class="product-name">Teach Me To Play: Baseball (Hardcover)</div>
+        <div class="product-desc">The flagship title. 34 pages of family bonding and sports fundamentals.</div>
+        <div class="product-footer">
+          <div class="product-price">$24.99</div>
+          <!-- CUSTOMIZATION: Update data-item-url to your live site URL -->
+          <button class="snipcart-add-item"
+            data-item-id="tmtp-baseball-hardcover"
+            data-item-name="Teach Me To Play: Baseball (Hardcover)"
+            data-item-price="24.99"
+            data-item-url="https://www.teachmetoplaybooks.co/index.html"
+            data-item-description="The flagship title — 34 pages of family baseball storytelling."
+            data-item-image="https://www.teachmetoplaybooks.co/images/baseball-cover.jpg">
+            🛒 Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 2: Paperback -->
+    <div class="product-card" data-cat="books">
+      <div class="product-image" style="font-size:4.5rem;">📗</div>
+      <div class="product-info">
+        <div class="product-category">Books</div>
+        <div class="product-name">Teach Me To Play: Baseball (Paperback)</div>
+        <div class="product-desc">Same great story. Perfect for little hands — and little budgets.</div>
+        <div class="product-footer">
+          <div class="product-price">$17.99</div>
+          <button class="snipcart-add-item"
+            data-item-id="tmtp-baseball-paperback"
+            data-item-name="Teach Me To Play: Baseball (Paperback)"
+            data-item-price="17.99"
+            data-item-url="https://www.teachmetoplaybooks.co/index.html"
+            data-item-description="Paperback edition of the flagship baseball book.">
+            🛒 Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 3: T-Shirt (via Printful) -->
+    <div class="product-card" data-cat="merch">
+      <span class="product-badge new">New</span>
+      <div class="product-image">👕</div>
+      <div class="product-info">
+        <div class="product-category">Merchandise</div>
+        <div class="product-name">Ayden Character Tee</div>
+        <div class="product-desc">Soft cotton tee featuring Ayden in his baseball uniform. Sizes 2T–Youth XL.</div>
+        <div class="product-footer">
+          <div class="product-price">$22.99</div>
+          <button class="snipcart-add-item"
+            data-item-id="tmtp-ayden-tee"
+            data-item-name="Ayden Character Tee"
+            data-item-price="22.99"
+            data-item-url="https://www.teachmetoplaybooks.co/index.html"
+            data-item-description="Soft cotton character tee — Ayden in baseball uniform."
+            data-item-custom1-name="Size"
+            data-item-custom1-options="2T|3T|4T|Youth S|Youth M|Youth L|Youth XL">
+            🛒 Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 4: Hat -->
+    <div class="product-card" data-cat="merch">
+      <div class="product-image">🧢</div>
+      <div class="product-info">
+        <div class="product-category">Merchandise</div>
+        <div class="product-name">TMTP Baseball Cap</div>
+        <div class="product-desc">Embroidered Teach Me To Play Books logo. Youth and adult sizes.</div>
+        <div class="product-footer">
+          <div class="product-price">$24.99</div>
+          <button class="snipcart-add-item"
+            data-item-id="tmtp-baseball-cap"
+            data-item-name="TMTP Baseball Cap"
+            data-item-price="24.99"
+            data-item-url="https://www.teachmetoplaybooks.co/index.html"
+            data-item-custom1-name="Size"
+            data-item-custom1-options="Youth|Adult">
+            🛒 Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 5: Digital Download -->
+    <div class="product-card" data-cat="digital">
+      <span class="product-badge sale">Digital</span>
+      <div class="product-image">📥</div>
+      <div class="product-info">
+        <div class="product-category">Digital Products</div>
+        <div class="product-name">Baseball Activity Pack (PDF)</div>
+        <div class="product-desc">10 printable worksheets, coloring pages, and sports fundamentals quiz. Instant download.</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="old">$9.99</span>$6.99</div>
+          <button class="snipcart-add-item"
+            data-item-id="tmtp-activity-pack-pdf"
+            data-item-name="Baseball Activity Pack (PDF)"
+            data-item-price="6.99"
+            data-item-url="https://www.teachmetoplaybooks.co/index.html"
+            data-item-file-guid="YOUR-SNIPCART-FILE-GUID">
+            📥 Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 6: Book + Tee Bundle -->
+    <div class="product-card" data-cat="bundles">
+      <span class="product-badge sale">Save 15%</span>
+      <div class="product-image">🎁</div>
+      <div class="product-info">
+        <div class="product-category">Bundles</div>
+        <div class="product-name">Book + Tee Gift Bundle</div>
+        <div class="product-desc">Hardcover book + Ayden character tee. Perfect birthday or holiday gift set.</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="old">$47.98</span>$40.99</div>
+          <button class="snipcart-add-item"
+            data-item-id="tmtp-bundle-book-tee"
+            data-item-name="Book + Tee Gift Bundle"
+            data-item-price="40.99"
+            data-item-url="https://www.teachmetoplaybooks.co/index.html"
+            data-item-description="Hardcover baseball book + Ayden character tee. Ships together."
+            data-item-custom1-name="Tee Size"
+            data-item-custom1-options="2T|3T|4T|Youth S|Youth M|Youth L|Youth XL">
+            🛒 Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 7: Water Bottle -->
+    <div class="product-card" data-cat="merch">
+      <div class="product-image">💧</div>
+      <div class="product-info">
+        <div class="product-category">Merchandise</div>
+        <div class="product-name">TMTP Sports Water Bottle</div>
+        <div class="product-desc">20oz stainless steel. Ayden & Ethan design. Keep kids hydrated and motivated.</div>
+        <div class="product-footer">
+          <div class="product-price">$19.99</div>
+          <button class="snipcart-add-item"
+            data-item-id="tmtp-water-bottle"
+            data-item-name="TMTP Sports Water Bottle"
+            data-item-price="19.99"
+            data-item-url="https://www.teachmetoplaybooks.co/index.html">
+            🛒 Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 8: School Bulk Order CTA -->
+    <div class="product-card" data-cat="books" style="background:var(--navy);border-color:var(--navy);">
+      <div class="product-image" style="background:var(--navy-mid);font-size:3.5rem;">🏫</div>
+      <div class="product-info">
+        <div class="product-category" style="color:rgba(255,255,255,0.5);">School & Library</div>
+        <div class="product-name" style="color:#fff;">Bulk Order (10+ copies)</div>
+        <div class="product-desc" style="color:rgba(255,255,255,0.65);">Custom pricing for schools, libraries, coaches, and youth leagues. Contact us for a quote.</div>
+        <div class="product-footer">
+          <div class="product-price" style="color:var(--gold);">Custom</div>
+          <a href="mailto:sasha.guillaume@gmail.com?subject=Bulk Order Inquiry" class="snipcart-add-item" style="text-decoration:none;">
+            📧 Get Quote
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ SERIES ═══════════ -->
+<section class="series-section" id="series">
+  <div class="series-header reveal">
+    <span class="section-label green">The Full Series</span>
+    <h2 class="section-title">One Sport at a Time</h2>
+    <p class="section-desc">Ayden and Ethan are just getting started. Every book introduces a new sport, new lessons, and new adventures.</p>
+  </div>
+  <div class="series-grid reveal">
+    <div class="series-card available" style="padding:0;overflow:hidden;">
+      <span class="series-badge badge-now" style="top:10px;">Out Now</span>
+      <img src="images/baseball-cover.jpg" alt="Teach Me To Play: Baseball" style="width:100%;height:200px;object-fit:cover;object-position:right center;display:block;">
+      <div style="padding:1rem 1rem 1.2rem;">
+        <div class="series-label" style="color:rgba(255,255,255,0.6);">Book 1</div>
+        <div class="series-name">Baseball</div>
+      </div>
+    </div>
+    <div class="series-card coming" style="padding:0;overflow:hidden;">
+      <span class="series-badge badge-coming" style="top:10px;">Coming Soon</span>
+      <img src="images/basketball-cover.png" alt="Teach Me To Play: Basketball" style="width:100%;height:200px;object-fit:cover;object-position:top center;display:block;">
+      <div style="padding:1rem 1rem 1.2rem;">
+        <div class="series-label">Book 2</div>
+        <div class="series-name" style="color:var(--text-muted)">Basketball</div>
+      </div>
+    </div>
+    <div class="series-card coming">
+      <span class="series-badge badge-coming">Planned</span>
+      <span class="series-sport">⚽</span>
+      <div class="series-label">Book 3</div>
+      <div class="series-name" style="color:var(--text-muted)">Soccer</div>
+    </div>
+    <div class="series-card coming">
+      <span class="series-badge badge-coming">Planned</span>
+      <span class="series-sport">🏈</span>
+      <div class="series-label">Book 4</div>
+      <div class="series-name" style="color:var(--text-muted)">Football</div>
+    </div>
+    <div class="series-card coming">
+      <span class="series-badge badge-coming">Planned</span>
+      <span class="series-sport">🎾</span>
+      <div class="series-label">Book 5</div>
+      <div class="series-name" style="color:var(--text-muted)">Tennis</div>
+    </div>
+    <div class="series-card coming">
+      <span class="series-badge badge-soon">Special</span>
+      <span class="series-sport">🙏</span>
+      <div class="series-label">Special</div>
+      <div class="series-name" style="color:var(--text-muted)">Teach Me to Pray</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ANIMATED VIDEOS ═══════════ -->
+<section class="videos-section" id="videos">
+  <div class="videos-header reveal">
+    <span class="section-label">🎬 Animated Shorts</span>
+    <h2 class="section-title" style="color:#fff;">Watch Ayden & Ethan<br>Come to Life</h2>
+    <p class="section-desc">60-90 second animated educational shorts teaching sports fundamentals, sportsmanship, and life lessons. New episodes dropping soon.</p>
+  </div>
+  <div class="video-grid reveal">
+    <!-- Coming soon placeholders — replace src="" with YouTube embed or thumbnail when ready -->
+    <div class="coming-soon-video">
+      <span class="icon">🎬</span>
+      <span class="label">Episode 1 — Coming Soon</span>
+      <span style="color:rgba(255,255,255,0.3);font-size:0.78rem;font-weight:700;">How to Throw a Baseball</span>
+    </div>
+    <div class="coming-soon-video">
+      <span class="icon">🎬</span>
+      <span class="label">Episode 2 — Coming Soon</span>
+      <span style="color:rgba(255,255,255,0.3);font-size:0.78rem;font-weight:700;">The Perfect Batting Stance</span>
+    </div>
+    <div class="coming-soon-video">
+      <span class="icon">🎬</span>
+      <span class="label">Episode 3 — Coming Soon</span>
+      <span style="color:rgba(255,255,255,0.3);font-size:0.78rem;font-weight:700;">Catching a Fly Ball</span>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;">
+    <a href="https://www.youtube.com/@teachmetoplaybooks" target="_blank" class="btn-primary" style="margin:0 auto;">▶ Subscribe on YouTube</a>
+  </div>
+</section>
+
+<!-- ═══════════ SOCIAL ═══════════ -->
+<section class="social-section" id="social">
+  <div class="social-header reveal">
+    <span class="section-label" style="background:rgba(255,255,255,0.15);">Follow the Journey</span>
+    <h2 class="section-title">Join the<br>TMTP Family</h2>
+    <p class="section-desc">Daily content, animated shorts, behind-the-scenes, and family sports fun — every week across all platforms.</p>
+  </div>
+  <div class="platforms-grid reveal">
+    <!-- CUSTOMIZATION: Replace all href values with your actual social profile URLs -->
+    <a href="https://tiktok.com/@teachmetoplaybooks" target="_blank" class="platform-card plt-tiktok">
+      <span class="platform-icon">🎵</span>
+      <div class="platform-name">TikTok</div>
+      <div class="platform-handle">@teachmetoplaybooks</div>
+      <span class="platform-cta">Follow for Reels & Tips</span>
+    </a>
+    <a href="https://instagram.com/teachmetoplaybooks" target="_blank" class="platform-card plt-ig">
+      <span class="platform-icon">📸</span>
+      <div class="platform-name">Instagram</div>
+      <div class="platform-handle">@teachmetoplaybooks</div>
+      <span class="platform-cta">Behind the Scenes & More</span>
+    </a>
+    <a href="https://youtube.com/@teachmetoplaybooks" target="_blank" class="platform-card plt-yt">
+      <span class="platform-icon">▶</span>
+      <div class="platform-name">YouTube</div>
+      <div class="platform-handle">Teach Me To Play Books</div>
+      <span class="platform-cta">Subscribe for Animated Shorts</span>
+    </a>
+    <a href="https://facebook.com/teachmetoplaybooks" target="_blank" class="platform-card plt-fb">
+      <span class="platform-icon">👥</span>
+      <div class="platform-name">Facebook</div>
+      <div class="platform-handle">Teach Me To Play Books</div>
+      <span class="platform-cta">Join the Parent Community</span>
+    </a>
+    <a href="https://linkedin.com/in/sashaguillaume" target="_blank" class="platform-card plt-li">
+      <span class="platform-icon">💼</span>
+      <div class="platform-name">LinkedIn</div>
+      <div class="platform-handle">Sasha Guillaume</div>
+      <span class="platform-cta">Business & Brand Updates</span>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════ NEWSLETTER ═══════════ -->
+<!--
+  NETLIFY FORMS: The 'netlify' attribute auto-captures this form.
+  View submissions in Netlify dashboard → Forms.
+  Add ?subject= to track source. Connect to Mailchimp via Netlify Integrations or Zapier.
+-->
+<section class="newsletter-section" id="newsletter">
+  <div class="newsletter-inner reveal">
+    <span class="section-label" style="background:rgba(255,255,255,0.2);">Stay in the Game</span>
+    <h2 class="section-title">Be First When<br>the Next Book Drops</h2>
+    <div class="newsletter-perks">
+      <span class="newsletter-perk">🎁 Free printable activities</span>
+      <span class="newsletter-perk">📚 First to know about new books</span>
+      <span class="newsletter-perk">🎯 Exclusive discounts</span>
+      <span class="newsletter-perk">🎬 Early animated short access</span>
+    </div>
+    <!-- netlify attribute = Netlify auto-handles form submissions -->
+    <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="newsletter">
+      <p style="display:none;"><input name="bot-field" /></p>
+      <div class="email-form">
+        <input type="email" name="email" class="email-input" placeholder="Enter your email address" required>
+        <button type="submit" class="email-submit">Join the Team ⚾</button>
+      </div>
+    </form>
+    <p class="newsletter-note">No spam. Just sports, stories, and family fun. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- ═══════════ AUTHOR ═══════════ -->
+<section class="author-section" id="author">
+  <div class="author-portrait-wrap reveal">
+    <div class="author-portrait">
+      <img src="images/sasha-portrait.jpg" alt="Sasha Guillaume" onerror="this.style.display='none';this.parentElement.insertAdjacentText('beforeend','🧑‍💼')">
+    </div>
+    <div class="author-badge">
+      <div class="author-badge-title">Author &</div>
+      <div class="author-badge-val">Entrepreneur</div>
+    </div>
+  </div>
+  <div class="reveal">
+    <span class="section-label">Meet the Author</span>
+    <h2 class="section-title">Sasha Guillaume</h2>
+    <p class="section-desc">
+      A New York-based comedian, podcaster, entrepreneur, and — most importantly — a dad.
+      Sasha started writing the kinds of books he wanted to read to his two boys.
+      What began as bedtime stories became a movement to get every kid excited about sports, family, and learning.
+    </p>
+    <div class="author-creds">
+      <div class="author-cred"><span class="cred-dot"></span> NYC Stand-Up Comedian since 2001</div>
+      <div class="author-cred"><span class="cred-dot"></span> Serial entrepreneur &amp; podcaster</div>
+      <div class="author-cred"><span class="cred-dot"></span> Actor &amp; screenwriter</div>
+      <div class="author-cred"><span class="cred-dot"></span> Father of two — the real inspiration</div>
+      <div class="author-cred"><span class="cred-dot"></span> Published by SG Macro, LLC (2020)</div>
+    </div>
+    <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="https://www.sashaguillaume.com" target="_blank" class="btn-primary">Visit Sasha's Site →</a>
+      <a href="mailto:sasha.guillaume@gmail.com" class="btn-secondary" style="border-color:var(--rust);color:var(--rust);">📧 Media &amp; Press</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="nav-logo" style="font-size:1.3rem;">Teach Me To Play <span class="dot">·</span> Books</a>
+      <p class="footer-tagline">
+        A children's sports book series teaching fundamentals through family-centered storytelling,
+        animation, and character-driven learning. Published by SG Macro, LLC.
+      </p>
+      <p class="footer-tagline" style="margin-top:0.5rem;color:rgba(255,255,255,0.25);">
+        🌐 www.teachmetoplaybooks.co
+      </p>
+      <div class="footer-socials">
+        <a href="https://tiktok.com/@teachmetoplaybooks" target="_blank" class="footer-social">🎵</a>
+        <a href="https://instagram.com/teachmetoplaybooks" target="_blank" class="footer-social">📸</a>
+        <a href="https://youtube.com/@teachmetoplaybooks" target="_blank" class="footer-social">▶</a>
+        <a href="https://facebook.com/teachmetoplaybooks" target="_blank" class="footer-social">👥</a>
+        <a href="https://linkedin.com/in/sashaguillaume" target="_blank" class="footer-social">💼</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#shop">Buy the Book</a></li>
+        <li><a href="#shop">Merch Store</a></li>
+        <li><a href="#shop">Activity Packs</a></li>
+        <li><a href="#shop">Gift Bundles</a></li>
+        <li><a href="mailto:sasha.guillaume@gmail.com?subject=School Bulk Order">School Orders</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Content</div>
+      <ul class="footer-links">
+        <li><a href="https://youtube.com/@teachmetoplaybooks" target="_blank">YouTube Channel</a></li>
+        <li><a href="#videos">Animated Shorts</a></li>
+        <li><a href="https://tiktok.com/@teachmetoplaybooks" target="_blank">TikTok Videos</a></li>
+        <li><a href="#newsletter">Free Printables</a></li>
+        <li><a href="#about">Parent Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#author">Meet Sasha</a></li>
+        <li><a href="mailto:sasha.guillaume@gmail.com?subject=Press Inquiry">Press &amp; Media</a></li>
+        <li><a href="mailto:sasha.guillaume@gmail.com?subject=Partnership">Partner With Us</a></li>
+        <li><a href="https://www.sashaguillaume.com" target="_blank">sashaguillaume.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SG Macro, LLC · Teach Me To Play Books · All rights reserved · teachmetoplaybooks.co</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="mailto:sasha.guillaume@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════ SNIPCART — replace key with yours ═══════════ -->
+<div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_KEY" data-config-modal-style="side"></div>
+<script async src="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.js"></script>
+
+<script>
+// ─── Scroll reveal ───────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── Nav scroll effect ───────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── Mobile nav ──────────────────────────────────
+function toggleNav() {
+  const links = document.getElementById('navLinks');
+  links.classList.toggle('open');
+}
+document.querySelectorAll('#navLinks a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// ─── Shop category filter ─────────────────────────
+function filterShop(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#shopGrid .product-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+// ─── Smooth scroll for anchor links ──────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
